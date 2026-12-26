@@ -11,7 +11,7 @@ const EMAIL = 'castleridge.labs@gmail.com';
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="space-y-4">
-    <h2 className="text-xl font-bold text-white">{title}</h2>
+    <h2 className="text-xl font-bold text-foreground">{title}</h2>
     {children}
   </section>
 );
@@ -21,17 +21,19 @@ const List = ({ children }: { children: React.ReactNode }) => (
 );
 
 const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <Link href={href} className="text-white underline hover:text-red-500">
+  <Link href={href} className="text-foreground underline underline-offset-4 hover:decoration-2">
     {children}
   </Link>
 );
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen">
-      <article className="mx-auto max-w-2xl space-y-10 px-4 py-16 lg:py-24 leading-relaxed text-zinc-400">
+    <main className="min-h-screen bg-white">
+      <article className="mx-auto max-w-2xl space-y-10 px-4 py-16 lg:py-24 leading-relaxed text-muted-foreground">
         <header className="space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight text-white">Privacy Policy</h1>
+          <h1 className="font-display text-5xl font-black leading-none [font-stretch:75%] text-foreground">
+            Privacy Policy
+          </h1>
           <p>Last updated: December 26, 2026</p>
           <p>
             UFC Calendar is a browser extension and website made by Castleridge Labs. You use it
@@ -43,21 +45,21 @@ export default function PrivacyPage() {
         <Section title="What we collect">
           <List>
             <li>
-              <strong className="text-white">A random ID.</strong> The extension creates it the
+              <strong className="text-foreground">A random ID.</strong> The extension creates it the
               first time it runs and keeps it in your browser&apos;s synced storage. It links your
               saved choices to you without knowing who you are.
             </li>
             <li>
-              <strong className="text-white">Your choices.</strong> The fights you bookmark, your
-              picks and votes, and the fighters you follow. We store them with your random ID.
+              <strong className="text-foreground">Your choices.</strong> The fights you bookmark,
+              your picks and votes, and the fighters you follow. We store them with your random ID.
             </li>
             <li>
-              <strong className="text-white">Request data.</strong> When the extension contacts our
-              server, we record the IP address, the time and the address requested, which can
+              <strong className="text-foreground">Request data.</strong> When the extension contacts
+              our server, we record the IP address, the time and the address requested, which can
               include your random ID.
             </li>
             <li>
-              <strong className="text-white">Usage and error data.</strong> The extension tells
+              <strong className="text-foreground">Usage and error data.</strong> The extension tells
               Google Analytics which features are used, with a separate random ID. It sends error
               reports and a small sample of performance data to Sentry. The website uses Vercel to
               count visits and measure speed.

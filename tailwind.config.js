@@ -18,7 +18,7 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: ['var(--font-roboto)', 'sans-serif'],
-        display: ['var(--font-roboto-condensed)', 'sans-serif'],
+        display: ['var(--font-poster)', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
