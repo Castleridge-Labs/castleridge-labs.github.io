@@ -16,6 +16,10 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
   </section>
 );
 
+const Sub = ({ children }: { children: React.ReactNode }) => (
+  <h3 className="font-bold text-white">{children}</h3>
+);
+
 const List = ({ children }: { children: React.ReactNode }) => (
   <ul className="list-disc space-y-2 pl-5">{children}</ul>
 );
@@ -71,35 +75,58 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="Google Calendar">
+        <Section title="Google user data (Google Calendar)">
           <p>
-            Connecting Google Calendar is optional. If you connect it, Google asks for your
-            permission first. The permission covers only calendars that UFC Calendar creates. The
-            extension can&apos;t see your other calendars.
+            Connecting Google Calendar to UFC Calendar is optional. If you connect it, Google asks
+            for your permission first.
           </p>
-          <List>
-            <li>
-              It creates a calendar called &quot;UFC Fights&quot;. It reads, adds, changes and
-              deletes events in that calendar to keep your followed fighters&apos; fights up to
-              date.
-            </li>
-            <li>
-              This happens between your browser and Google. Your Google sign-in and calendar data
-              are never sent to our server, and we don&apos;t share them with anyone.
-            </li>
-            <li>
-              The extension keeps the calendar&apos;s ID, and the IDs of deleted events, in your
-              browser&apos;s storage. Your browser may sync them between your own devices.
-            </li>
-            <li>
-              You can disconnect in the extension&apos;s settings, or on your{' '}
-              <A href="https://myaccount.google.com/connections">Google Account page</A>. The
-              calendar stays until you delete it in Google Calendar.
-            </li>
-          </List>
+          <Sub>Data we access</Sub>
           <p>
-            UFC Calendar&apos;s use and transfer of information received from Google APIs follows
-            the{' '}
+            The permission covers only calendars that UFC Calendar creates. The extension creates a
+            calendar called &quot;UFC Fights&quot; and can read, add, change and delete the events
+            in it. For each event it reads the title, description, place, times, ID and whether it
+            was deleted. It can&apos;t see your other calendars, your email or your contacts.
+          </p>
+          <Sub>How we use it</Sub>
+          <p>
+            We use it for one thing: to keep the fights of the fighters you follow up to date in
+            that calendar. The extension compares the events in it with the announced fights, then
+            adds, changes or removes events. We don&apos;t use Google user data for advertising,
+            analytics or credit decisions.
+          </p>
+          <Sub>Who we share it with</Sub>
+          <p>
+            No one. The extension in your browser talks directly to Google. Your Google sign-in and
+            calendar data are never sent to our server. We don&apos;t sell, transfer or disclose
+            them to third parties, and no person at Castleridge Labs can read them.
+          </p>
+          <Sub>How it is protected</Sub>
+          <p>
+            All traffic with Google is encrypted (HTTPS). Chrome holds the access token that Google
+            issues, and the extension doesn&apos;t save a copy of it.
+          </p>
+          <Sub>How long it is kept, and deleting it</Sub>
+          <p>
+            Events are kept in your own Google account until you delete them. The extension keeps
+            the calendar&apos;s ID, the IDs of deleted events and the connection status in your
+            browser&apos;s storage, and your browser may sync them between your own devices.
+            Removing the extension deletes them from the browser. We hold no copy.
+          </p>
+          <p>
+            You can disconnect at any time in the extension&apos;s settings, which also withdraws
+            our access, or on your{' '}
+            <A href="https://myaccount.google.com/connections">Google Account page</A>. To remove
+            the events, delete the &quot;UFC Fights&quot; calendar in Google Calendar.
+          </p>
+          <Sub>AI and machine learning</Sub>
+          <p>
+            We don&apos;t use Google user data, including data from Google Workspace APIs, to
+            develop, improve or train AI or machine learning models.
+          </p>
+          <Sub>Google&apos;s policy</Sub>
+          <p>
+            UFC Calendar&apos;s use and transfer to any other app of information received from
+            Google APIs will adhere to the{' '}
             <A href="https://developers.google.com/terms/api-services-user-data-policy">
               Google API Services User Data Policy
             </A>
@@ -111,11 +138,11 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="How we use it">
+        <Section title="How we use the other data">
           <p>
-            We use this data to show your saved choices, count votes, keep the service secure and
-            working, and decide what to improve. We don&apos;t sell it. We don&apos;t use it for
-            advertising or to judge credit.
+            We use the data under &quot;What we collect&quot; to show your saved choices, count
+            votes, keep the service secure and working, and decide what to improve. We don&apos;t
+            sell it. We don&apos;t use it for advertising or to judge credit.
           </p>
           <p>
             The use of information received from Google Chrome APIs follows the{' '}
