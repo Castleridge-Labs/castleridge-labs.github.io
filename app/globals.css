@@ -4,84 +4,34 @@
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 90%;
-
-    /* Fluid Typography Scale */
-    --font-giant: clamp(4rem, 15vw, 20rem);
-    --font-headline: clamp(2rem, 8vw, 6rem);
-    --font-body: clamp(1rem, 2vw, 1.5rem);
-
-    --primary: 0 100% 50%;
-    /* Raw Red */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 95%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 65%;
+    --border: 0 0% 17%;
+    --ring: 0 0% 95%;
+    /* #ee2020. Only for actions, never decoration. */
+    --primary: 0 86% 53%;
+    --primary-foreground: 0 0% 100%;
+    --radius: 8px;
   }
-}
 
-@layer base {
   html {
-    scroll-behavior: smooth;
-    cursor: crosshair;
-    /* Avant-garde cursor */
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-background text-foreground overflow-x-hidden;
-    font-feature-settings: "ss01", "dlig";
-  }
-}
-
-@layer utilities {
-
-  /* The Void - Cinematic Grain */
-  .bg-void {
-    background-color: #000;
-    background-image: 
-      radial-gradient(at 50% 50%, rgba(238, 32, 32, 0.05) 0%, transparent 50%),
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    background-attachment: fixed;
-    mix-blend-mode: screen;
-    opacity: 0.4;
-    pointer-events: none;
+    @apply bg-background text-foreground;
   }
 
-  @keyframes scanline {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(1000%); }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    @apply rounded outline outline-2 outline-offset-4 outline-ring;
   }
 
-  .animate-scanline {
-    animation: scanline 8s linear infinite;
-  }
-
-  /* Typography as Art */
-  .text-giant {
-    font-size: var(--font-giant);
-    line-height: 0.8;
-    letter-spacing: -0.05em;
-    font-weight: 900;
-  }
-
-  .text-outline {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
-    color: transparent;
-  }
-
-  .text-outline-hover:hover {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 1);
-    color: white;
-  }
-
-  /* Broken Layout Utilities */
-  .bleed-section {
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-  }
-
-  .parallax-slow {
-    transform: translateY(var(--scroll-y, 0) * 0.2px);
-  }
-
-  .mix-blend-diff {
-    mix-blend-mode: difference;
+  h1,
+  h2 {
+    text-wrap: balance;
   }
 }

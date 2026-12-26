@@ -1,63 +1,69 @@
-import ReleaseItem from '@/components/release-item';
-import { Accordion } from '@/components/ui/accordion';
+import type { Metadata } from 'next';
+import { TextPage } from '@/components/text-page';
 
-interface Release {
-  trigger: string;
-  features?: string[];
-  fixes?: string[];
-}
+export const metadata: Metadata = {
+  title: 'Releases - UFC Calendar',
+  description: 'What changed in each version of UFC Calendar.',
+};
 
-export default function Home() {
-  const releases: Release[] = [
-    {
-      trigger: 'Release 1.1.1',
-      fixes: ['Fixed a bug where some time zones were not being saved correctly.'],
-    },
-    {
-      trigger: 'Release 1.1.0',
-      features: ['Added a setting to change the time zone.'],
-      fixes: ['Fixed a bug where No Contests were not being handled properly.'],
-    },
-    {
-      trigger: 'Release 1.0.0',
-      features: [
-        'Able to favourite fights to build up hype',
-        'Able to upvote and downvote fights after they have concluded.',
-      ],
-    },
-    {
-      trigger: 'Release 0.1.5',
-      features: [
-        "Preferred Unit Systems for Height and Weight, Whether you're more confortable with KG or LBS, IN, or CM, the choice is yours.",
-      ],
-    },
-  ];
+const releases: { version: string; date?: string; changes: string[] }[] = [
+  {
+    version: '2.2.0',
+    date: 'December 2026',
+    changes: [
+      'Follow fighters and keep a list of them in settings.',
+      'Get a reminder 30 minutes before each card.',
+      'See which fight is in progress, marked LIVE on the card.',
+      'Pick a winner from the fight details.',
+      'Search finds fighters on every part of the card.',
+      'Draws and no contests show correctly.',
+      'Fixes for dark mode and the side panel.',
+    ],
+  },
+  {
+    version: '2.1.5',
+    date: 'December 2026',
+    changes: ['Fixed votes and picks that could fail to load.'],
+  },
+  {
+    version: '2.1.4',
+    date: 'December 2026',
+    changes: ['The popup opens faster and remembers the last card it showed.'],
+  },
+  {
+    version: '1.1.1',
+    changes: ['Fixed a bug where some time zones were not saved correctly.'],
+  },
+  {
+    version: '1.1.0',
+    changes: ['Added a setting to change the time zone.', 'No contests are handled properly.'],
+  },
+  {
+    version: '1.0.0',
+    changes: ['Bookmark the fights you look forward to.', 'Vote fights up or down once they end.'],
+  },
+  {
+    version: '0.1.5',
+    changes: ['Choose pounds or kilograms, and inches or centimeters.'],
+  },
+];
+
+export default function ReleasesPage() {
   return (
-    <main className="flex min-h-screen flex-col sm:items-center justify-between p-24">
-      <div className="md:w-1/3">
-        <Accordion type="single" collapsible>
-          {releases.map((release, index) => (
-            <ReleaseItem
-              key={index}
-              trigger={release.trigger}
-              features={release?.features}
-              fixes={release?.fixes}
-            />
-          ))}
-        </Accordion>
-      </div>
-      <div className="z-10 w-full max-w-5xl items-center justify-between font-mono text-sm lg:flex">
-        <div className="fixed bottom-0 left-0 flex h-48 w-full items-end justify-center bg-gradient-to-t from-white via-white dark:from-black dark:via-black lg:static lg:h-auto lg:w-auto lg:bg-none">
-          <a
-            className="pointer-events-none flex place-items-center gap-2 p-8 lg:pointer-events-auto lg:p-0"
-            href="https://chrome.google.com/webstore/detail/ufc-calendar-with-live-up/pdagojbjdekpdicaefbiolkpgobiaoch"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By Castleridge Labs
-          </a>
-        </div>
-      </div>
-    </main>
+    <TextPage title="Releases">
+      {releases.map(({ version, date, changes }) => (
+        <section key={version} className="border-t border-border pt-6">
+          <h2 className="font-bold text-foreground">
+            {version}
+            {date && <span className="ml-3 font-normal text-muted-foreground">{date}</span>}
+          </h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-base">
+            {changes.map(change => (
+              <li key={change}>{change}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </TextPage>
   );
 }

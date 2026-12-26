@@ -1,74 +1,55 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Roboto, Roboto_Condensed } from 'next/font/google';
 import { SiteHeader } from '@/components/site-header';
-import { Icons } from '@/components/icons';
 import { siteConfig } from '@/config/site';
 import { TailwindIndicator } from '@/components/tailwind-indicator';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Link from 'next/link';
 
-const inter = Inter({ subsets: ['latin'] });
+const roboto = Roboto({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-roboto' });
+const robotoCondensed = Roboto_Condensed({
+  subsets: ['latin'],
+  weight: ['800'],
+  variable: '--font-roboto-condensed',
+});
 
 export const metadata: Metadata = {
-  title: 'UFC Calendar - The Ultimate UFC Companion',
-  description: 'Never miss a fight again. Get live updates, view upcoming events, and track your favorite fighters. Join 2,000+ UFC fans with the #1 browser extension.',
-  keywords: 'UFC, calendar, browser extension, MMA, fights, live updates, Chrome extension',
+  metadataBase: new URL('https://www.ufccalendar.tech'),
+  title: 'UFC Calendar - Every UFC card, one click away',
+  description: siteConfig.description,
 };
+
+const footerLinks = [
+  ...siteConfig.mainNav,
+  { title: 'Privacy', href: '/privacy' },
+  { title: 'Discord', href: siteConfig.links.discord },
+  { title: 'Twitter', href: siteConfig.links.twitter },
+];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className={inter.className}>
-        <div className="fixed inset-0 z-[9999] pointer-events-none bg-[url('/noise.png')] opacity-[0.03] mix-blend-overlay"></div>
-        <div className="flex flex-col min-h-screen relative z-10">
-          <SiteHeader />
-          {children}
-          <footer className="border-t border-white/5 bg-background">
-            <div className="container flex flex-col gap-4 sm:flex-row py-8 px-4 md:px-6 items-center justify-between">
-              <div className="flex flex-col gap-2">
-                <p className="text-xs font-medium text-white/40">
-                  © 2024 Castleridge Labs.
-                </p>
-              </div>
-              <nav className="flex gap-4 sm:gap-6 items-center">
-                <Link
-                  className="text-xs font-medium text-white/40 hover:text-white transition-colors"
-                  href={siteConfig.links.discord}
-                  target="_blank"
-                >
-                  Discord
+    <html lang="en" className={`dark ${roboto.variable} ${robotoCondensed.variable}`}>
+      <body className="font-sans">
+        <SiteHeader />
+        {children}
+        <footer className="border-t border-border">
+          <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-muted-foreground sm:px-6 md:flex-row md:items-start md:justify-between">
+            <p>
+              © {new Date().getFullYear()} Castleridge Labs
+              <br />
+              Not affiliated with the UFC.
+            </p>
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">
+              {footerLinks.map(({ title, href }) => (
+                <Link key={href} href={href} className="transition-colors hover:text-foreground">
+                  {title}
                 </Link>
-                <Link
-                  className="text-xs font-medium text-white/40 hover:text-white transition-colors"
-                  href={siteConfig.links.twitter}
-                  target="_blank"
-                >
-                  Twitter
-                </Link>
-                <Link
-                  className="text-xs font-medium text-white/40 hover:text-white transition-colors"
-                  href="/about"
-                >
-                  About
-                </Link>
-                <Link
-                  className="text-xs font-medium text-white/40 hover:text-white transition-colors"
-                  href="/contact"
-                >
-                  Contact
-                </Link>
-                <Link
-                  className="text-xs font-medium text-white/40 hover:text-white transition-colors"
-                  href="/privacy"
-                >
-                  Privacy
-                </Link>
-              </nav>
-            </div>
-          </footer>
-        </div>
+              ))}
+            </nav>
+          </div>
+        </footer>
         <TailwindIndicator />
         <Analytics />
         <SpeedInsights />
