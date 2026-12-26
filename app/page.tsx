@@ -17,7 +17,7 @@ const mainEvent: Bout = {
   size: 20.2,
   width: 50,
   detail:
-    'Turn on Hide Results and finished fights keep the winner to themselves until you’ve watched. The switch is at the bottom of the extension. Go back to the last card and try it.',
+    'Turn on Hide Results and finished fights keep the winner to themselves until you’ve watched. The switch is at the bottom of the extension. Go back a few cards and try it.',
 };
 
 const coMain: Bout = {
