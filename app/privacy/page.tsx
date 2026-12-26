@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   title: 'Privacy Policy - UFC Calendar',
   description:
-    'What the UFC Calendar browser extension and website collect, why, and how to have it deleted.',
+    'What the UFC Calendar browser extension and website collect, how we use it and who receives it.',
 };
 
 const EMAIL = 'castleridge.labs@gmail.com';
@@ -16,8 +16,8 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
   </section>
 );
 
-const Sub = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="font-bold text-white">{children}</h3>
+const Label = ({ children }: { children: React.ReactNode }) => (
+  <strong className="text-white">{children}</strong>
 );
 
 const List = ({ children }: { children: React.ReactNode }) => (
@@ -38,112 +38,91 @@ export default function PrivacyPage() {
           <h1 className="text-4xl font-bold tracking-tight text-white">Privacy Policy</h1>
           <p>Last updated: December 26, 2026</p>
           <p>
-            UFC Calendar is a browser extension and website made by Castleridge Labs. You use it
-            without an account, and we don&apos;t ask for your name or email address. This page says
-            what we collect, why, and how to have it deleted.
+            UFC Calendar is a browser extension and website made by Castleridge Labs. You don&apos;t
+            need an account to use it.
           </p>
         </header>
 
         <Section title="What we collect">
           <List>
+            <li>A random ID, with the fights and fighters you save and your picks and ratings</li>
+            <li>Your IP address and records of requests to our server</li>
+            <li>Usage, performance and error data</li>
+            <li>Your answers, if you choose to fill in our feedback survey</li>
+          </List>
+          <p>We don&apos;t read the pages you visit or your browsing history.</p>
+        </Section>
+
+        <Section title="How we use it">
+          <p>
+            We use this data to provide, protect and improve UFC Calendar. We don&apos;t sell it or
+            use it for advertising or credit decisions.
+          </p>
+        </Section>
+
+        <Section title="Who receives it">
+          <p>We use service providers that receive data for:</p>
+          <List>
             <li>
-              <strong className="text-white">A random ID.</strong> The extension creates it the
-              first time it runs and keeps it in your browser&apos;s synced storage. It links your
-              saved choices to you without knowing who you are.
+              <Label>Hosting:</Label> running our website and server, and storing data
             </li>
             <li>
-              <strong className="text-white">Your choices.</strong> The fights you bookmark, your
-              picks and votes, and the fighters you follow. We store them with your random ID.
+              <Label>Analytics:</Label> understanding how UFC Calendar is used and how well it
+              performs
             </li>
             <li>
-              <strong className="text-white">Request data.</strong> When the extension contacts our
-              server, we record the IP address, the time and the address requested, which can
-              include your random ID.
+              <Label>Error reports:</Label> finding and fixing problems
             </li>
             <li>
-              <strong className="text-white">Usage and error data.</strong> The extension tells
-              Google Analytics which features are used, with a separate random ID. It sends error
-              reports and a small sample of performance data to Sentry. The website uses Vercel to
-              count visits and measure speed.
+              <Label>Surveys:</Label> collecting your answers, if you choose to give them
             </li>
           </List>
           <p>
-            The extension does not read the pages you visit or your browsing history. Settings such
-            as dark mode and hidden results stay in your browser&apos;s storage.
+            Fighter photos and some icons load from other companies&apos; servers, which receive
+            your IP address. We may also share data if the law requires it.
+          </p>
+          <p>
+            Our analytics include Google Analytics.{' '}
+            <A href="https://policies.google.com/technologies/partner-sites">
+              Learn how Google uses data from apps that use its services
+            </A>
+            .
           </p>
         </Section>
 
         <Section title="Google user data (Google Calendar)">
+          <p>Connecting Google Calendar is optional, where available.</p>
           <p>
-            Connecting Google Calendar to UFC Calendar is optional. If you connect it, Google asks
-            for your permission first.
-          </p>
-          <Sub>Data we access</Sub>
-          <p>
-            The permission covers only calendars that UFC Calendar creates. The extension creates a
-            calendar called &quot;UFC Fights&quot; and can read, add, change and delete the events
-            in it. For each event it reads the title, description, place, times, ID and whether it
-            was deleted. It can&apos;t see your other calendars, your email or your contacts.
-          </p>
-          <Sub>How we use it</Sub>
-          <p>
-            We use it for one thing: to keep the fights of the fighters you follow up to date in
-            that calendar. The extension compares the events in it with the announced fights, then
-            adds, changes or removes events. We don&apos;t use Google user data for advertising,
-            analytics or credit decisions.
-          </p>
-          <Sub>Who we share it with</Sub>
-          <p>
-            No one. The extension in your browser talks directly to Google. Your Google sign-in and
-            calendar data are never sent to our server. We don&apos;t sell, transfer or disclose
-            them to third parties, and no person at Castleridge Labs can read them.
-          </p>
-          <Sub>How it is protected</Sub>
-          <p>
-            All traffic with Google is encrypted (HTTPS). Chrome holds the access token that Google
-            issues, and the extension doesn&apos;t save a copy of it.
-          </p>
-          <Sub>How long it is kept, and deleting it</Sub>
-          <p>
-            Events are kept in your own Google account until you delete them. The extension keeps
-            the calendar&apos;s ID, the IDs of deleted events and the connection status in your
-            browser&apos;s storage, and your browser may sync them between your own devices.
-            Removing the extension deletes them from the browser. We hold no copy.
+            <Label>Access:</Label> UFC Calendar can create a &quot;UFC Fights&quot; calendar and
+            read, add, change and delete its events. It can&apos;t access your other calendars.
           </p>
           <p>
-            You can disconnect at any time in the extension&apos;s settings, which also withdraws
-            our access, or on your{' '}
-            <A href="https://myaccount.google.com/connections">Google Account page</A>. To remove
-            the events, delete the &quot;UFC Fights&quot; calendar in Google Calendar.
+            <Label>Use:</Label> We use this access only to keep your followed fighters&apos; fights
+            up to date.
           </p>
-          <Sub>AI and machine learning</Sub>
           <p>
-            We don&apos;t use Google user data, including data from Google Workspace APIs, to
-            develop, improve or train AI or machine learning models.
+            <Label>Sharing:</Label> We don&apos;t sell or share this data, and it isn&apos;t sent to
+            our server.
           </p>
-          <Sub>Google&apos;s policy</Sub>
           <p>
-            UFC Calendar&apos;s use and transfer to any other app of information received from
-            Google APIs will adhere to the{' '}
+            <Label>Protection:</Label> Data is encrypted between your browser and Google.
+          </p>
+          <p>
+            <Label>Keeping and deleting:</Label> Events stay in your Google account until you delete
+            them. You can disconnect in the extension&apos;s settings or on your{' '}
+            <A href="https://myaccount.google.com/connections">Google Account page</A>.
+          </p>
+          <p>
+            <Label>AI:</Label> We don&apos;t use this data to develop, improve or train AI models.
+          </p>
+          <p>
+            <Label>Limited Use:</Label> UFC Calendar&apos;s use and transfer to any other app of
+            information received from Google APIs will adhere to the{' '}
             <A href="https://developers.google.com/terms/api-services-user-data-policy">
               Google API Services User Data Policy
             </A>
-            , including the Limited Use requirements.
-          </p>
-          <p>
-            The separate &quot;Add to Google Calendar&quot; button only opens Google Calendar with
-            the event filled in. It gives us no access to your account.
-          </p>
-        </Section>
-
-        <Section title="How we use the other data">
-          <p>
-            We use the data under &quot;What we collect&quot; to show your saved choices, count
-            votes, keep the service secure and working, and decide what to improve. We don&apos;t
-            sell it. We don&apos;t use it for advertising or to judge credit.
-          </p>
-          <p>
-            The use of information received from Google Chrome APIs follows the{' '}
+            , including the Limited Use requirements. Our use of information received from Google
+            APIs will also adhere to the{' '}
             <A href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">
               Chrome Web Store User Data Policy
             </A>
@@ -151,32 +130,9 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
-        <Section title="Who processes it">
-          <List>
-            <li>Amazon Web Services runs our server and database, in the United States.</li>
-            <li>Google Analytics receives usage events.</li>
-            <li>Sentry receives error and performance reports.</li>
-            <li>Vercel hosts this website and counts visits.</li>
-            <li>Typeform receives your answers if you fill in our survey on this website.</li>
-          </List>
-          <p>We otherwise share data only if the law requires it.</p>
-        </Section>
-
-        <Section title="How long we keep it, and deleting it">
-          <p>
-            We keep your choices and request data while the service runs, or until you ask us to
-            delete them. Removing the extension does not delete them from our server.
-          </p>
-          <p>
-            To get a copy or have your data deleted, email <A href={`mailto:${EMAIL}`}>{EMAIL}</A>.
-            We don&apos;t know who you are from the data alone, so we will help you find your random
-            ID first.
-          </p>
-        </Section>
-
         <Section title="Changes and contact">
           <p>
-            If this policy changes, we update this page and the date at the top. Questions go to{' '}
+            We&apos;ll post changes here and update the date. Questions:{' '}
             <A href={`mailto:${EMAIL}`}>{EMAIL}</A>.
           </p>
         </Section>
