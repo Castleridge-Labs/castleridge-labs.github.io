@@ -15,6 +15,8 @@ export const siteConfig = {
     twitter: 'https://twitter.com/CastleridgeL',
     buymeacoffee: 'https://www.buymeacoffee.com/castleridgelabs',
     discord: 'https://discord.gg/dbksy6WqR8',
+    // The extension as a web page. The sidepanel layout fills the width it gets.
+    webApp: 'https://main.dge8uvx5u74zp.amplifyapp.com/?context=sidepanel',
     chrome:
       'https://chromewebstore.google.com/detail/ufc-calendar/pdagojbjdekpdicaefbiolkpgobiaoch',
     edge: 'https://microsoftedge.microsoft.com/addons/detail/ufc-calendar/nhdnpeojmfmonkdhohohokcfkphcpdpc',
