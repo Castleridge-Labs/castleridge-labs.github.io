@@ -1,88 +1,173 @@
-import { BrowserSimulation } from "@/components/browser-simulation"
-import { FeatureGrid } from "@/components/feature-grid"
-import { siteConfig } from "@/config/site"
+import Image from 'next/image';
+import Link from 'next/link';
+import { HideResultsDemo } from '@/components/hide-results-demo';
+import { InstallButtons } from '@/components/install-buttons';
+import { StartTimes } from '@/components/start-times';
+import { siteConfig } from '@/config/site';
+
+interface StageProps {
+  title: string;
+  intro: string;
+  points: [string, string][];
+  image: { src: string; alt: string; width: number; height: number };
+  children?: React.ReactNode;
+}
+
+const Stage = ({ title, intro, points, image, children }: StageProps) => (
+  <section className="border-t border-border">
+    <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:py-28">
+      <div>
+        <h2 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">{title}</h2>
+        <p className="mt-4 max-w-md text-lg text-muted-foreground">{intro}</p>
+        <dl className="mt-10 max-w-md space-y-6">
+          {points.map(([term, detail]) => (
+            <div key={term}>
+              <dt className="font-bold">{term}</dt>
+              <dd className="mt-1 text-muted-foreground">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+        {children && <div className="mt-10">{children}</div>}
+      </div>
+      <Image
+        {...image}
+        alt={image.alt}
+        sizes="(max-width: 640px) 100vw, 540px"
+        className="mx-auto h-auto w-full rounded-md lg:sticky lg:top-24 lg:self-start"
+        style={{ maxWidth: image.width / 2 }}
+      />
+    </div>
+  </section>
+);
+
+const questions: [string, React.ReactNode][] = [
+  [
+    'Is it free?',
+    'Yes. Everything on this page is free, and you don’t need an account or an email address.',
+  ],
+  ['Does it work on my phone?', 'No. It’s an extension for Chrome and Edge on a computer.'],
+  [
+    'Is the Edge version the same?',
+    'Not yet. Microsoft’s store has an older version, without fighter follows, card reminders or the LIVE marker. To get the current one in Edge, install it from the Chrome Web Store.',
+  ],
+  [
+    'Can I keep it open during a card?',
+    'Yes. Open it in the browser’s side panel and it stays next to whatever you’re watching.',
+  ],
+  [
+    'What do you collect?',
+    <>
+      A random ID, plus the fights, picks and fighters you save with it. The extension doesn’t read
+      the pages you visit. The{' '}
+      <Link href="/privacy" className="text-foreground underline underline-offset-4">
+        privacy policy
+      </Link>{' '}
+      has the details.
+    </>,
+  ],
+  [
+    'Is this an official UFC product?',
+    'No. It’s made by fans at Castleridge Labs and isn’t affiliated with the UFC.',
+  ],
+];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black flex flex-col items-center">
-      {/* Hero Section */}
-      <section className="w-full pt-48 pb-20 px-4 flex flex-col items-center text-center relative overflow-hidden">
-        {/* Cinematic Backdrop Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#ee202008] blur-[120px] rounded-full pointer-events-none" />
-
-        <div className="relative z-10 max-w-4xl mx-auto">
-          <div className="flex justify-center mb-6">
-            <span className="px-4 py-1.5 rounded-full border border-red-500/30 bg-red-500/10 text-red-500 text-[10px] font-bold uppercase tracking-[0.2em]">
-              The Ultimate UFC Companion
-            </span>
-          </div>
-          <h1 className="text-6xl md:text-9xl font-[800] tracking-tighter text-white uppercase mb-8 leading-[0.85]">
-            Never Miss <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-b from-white to-white/40">
-              A Fight Again
-            </span>
+    <main>
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-20">
+        <div>
+          <h1 className="font-display text-5xl font-extrabold leading-[1.02] sm:text-6xl xl:text-7xl">
+            Every UFC card, one click away
           </h1>
-          <p className="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto font-medium leading-relaxed mb-8 px-4">
-            Join 2,000+ fans using the #1 UFC companion extension. Get live updates, view upcoming events, and track your favorite fighters with premium precision.
+          <p className="mb-8 mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
+            UFC Calendar is a free browser extension. See who’s fighting and when it starts where
+            you live, follow results live, or hide them until you’ve watched.
           </p>
-          <div className="flex flex-col items-center gap-4 mb-16 px-4">
-            <div className="flex items-center gap-1">
-              {[...Array(5)].map((_, i) => (
-                <svg key={i} className="w-5 h-5 text-yellow-500 fill-current" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-              ))}
-              <span className="ml-2 text-white font-bold">5.0</span>
-              <span className="ml-1 text-zinc-500 font-medium">/ 5</span>
-            </div>
-            <div className="flex items-center gap-4 text-xs font-mono tracking-widest uppercase text-zinc-500">
-              <span className="flex items-center gap-1.5">
-                <div className="w-1 h-1 rounded-full bg-green-500 animate-pulse" />
-                2,000+ Active Users
-              </span>
-              <span className="w-1 h-1 rounded-full bg-zinc-800" />
-              <span>24 Verified Ratings</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="w-full relative z-10">
-          <BrowserSimulation />
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="w-full bg-[#050505] border-y border-white/5">
-        <FeatureGrid />
-      </section>
-
-      {/* Quick Access Section / Call to Action */}
-      <section className="w-full py-24 px-4 flex flex-col items-center text-center">
-        <div className="max-w-2xl mx-auto">
-          <h2 className="text-2xl md:text-4xl font-bold text-white uppercase tracking-tighter mb-4">
-            Ready for Fight Night?
-          </h2>
-          <p className="text-zinc-500 mb-8 font-mono text-sm uppercase tracking-widest">
-            Join 2,000+ fans tracking live UFC data.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <InstallButtons />
+          <p className="mt-8 text-sm">
             <a
               href={siteConfig.links.chrome}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-white px-8 text-sm font-bold text-black hover:bg-zinc-200 transition-colors uppercase tracking-widest"
+              className="underline decoration-[#4a4a4a] underline-offset-4 transition-colors hover:decoration-foreground"
             >
-              Add to Chrome
+              Rated 5.0 in the Chrome Web Store, from 24 ratings
             </a>
-            <a
-              href={siteConfig.links.edge}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-white/20 bg-transparent px-8 text-sm font-bold text-white hover:bg-white/10 transition-colors uppercase tracking-widest"
-            >
-              Add to Edge
-            </a>
-          </div>
+          </p>
+        </div>
+        <HideResultsDemo />
+      </section>
+
+      <Stage
+        title="Before the card"
+        intro="Know when to sit down, and who to watch for."
+        points={[
+          ['Tale of the tape', 'Age, height, reach, weight and stance for both fighters.'],
+          ['Follow fighters', 'Keep a list of the fighters you never want to miss.'],
+          ['Make your picks', 'Choose a winner for each fight before it starts.'],
+          ['A reminder', 'A notification 30 minutes before the card begins.'],
+        ]}
+        image={{
+          src: '/product/fight-before.png',
+          alt: 'Gaethje against Holloway before the fight, with a pick for each fighter, a Follow button, and their age, height, reach, weight and stance side by side.',
+          width: 884,
+          height: 1164,
+        }}
+      >
+        <StartTimes />
+      </Stage>
+
+      <Stage
+        title="While it’s on"
+        intro="Check the card without leaving what you’re doing."
+        points={[
+          ['Live results', 'Winners, methods and finish times appear as fights end.'],
+          ['The fight in progress', 'LIVE marks who’s in the octagon right now.'],
+          ['Up next', 'A notification when the next fight is close.'],
+          ['Side panel', 'Keep the card open beside your stream or your work.'],
+        ]}
+        image={{
+          src: '/product/card-live.png',
+          alt: 'The UFC 300 main card partway through. Gaethje against Holloway is marked LIVE, and Tsarukyan’s split decision win over Oliveira is already in.',
+          width: 1200,
+          height: 1200,
+        }}
+      />
+
+      <Stage
+        title="After the final bell"
+        intro="Catch up in a minute, or go in blind."
+        points={[
+          ['Fight stats', 'Knockdowns, significant strikes and takedowns for both fighters.'],
+          ['Rate the fight', 'Give it a thumbs up or down, and see how other fans voted.'],
+          ['No spoilers', 'Turn on Hide Results and nobody has won until you say so.'],
+        ]}
+        image={{
+          src: '/product/fight-after.png',
+          alt: 'Holloway’s knockout of Gaethje at 4:59 of round 5, with knockdowns 1 to 0 and significant strikes 181 to 103.',
+          width: 884,
+          height: 1212,
+        }}
+      />
+
+      <section className="border-t border-border">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-20 lg:py-28">
+          <h2 className="font-display text-4xl font-extrabold leading-tight">Questions</h2>
+          <dl className="space-y-8">
+            {questions.map(([question, answer]) => (
+              <div key={question}>
+                <dt className="text-lg font-bold">{question}</dt>
+                <dd className="mt-2 max-w-xl leading-relaxed text-muted-foreground">{answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+          <h2 className="mb-8 font-display text-4xl font-extrabold leading-tight sm:text-5xl">
+            Be ready for the next card
+          </h2>
+          <InstallButtons />
         </div>
       </section>
     </main>

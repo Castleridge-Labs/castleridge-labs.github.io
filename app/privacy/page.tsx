@@ -28,8 +28,8 @@ const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-black">
-      <article className="mx-auto max-w-2xl space-y-10 px-4 pb-20 pt-40 leading-relaxed text-zinc-400">
+    <main className="min-h-screen">
+      <article className="mx-auto max-w-2xl space-y-10 px-4 py-16 lg:py-24 leading-relaxed text-zinc-400">
         <header className="space-y-4">
           <h1 className="text-4xl font-bold tracking-tight text-white">Privacy Policy</h1>
           <p>Last updated: December 26, 2026</p>

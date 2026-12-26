@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.ufccalendar.tech/foo</loc>
-  </url>
-  <url>
-    <loc>https://www.ufccalendar.tech/webapp</loc>
-  </url>
-  <url>
-    <loc>https://www.ufccalendar.tech/blog</loc>
+    <loc>https://www.ufccalendar.tech/</loc>
   </url>
   <url>
     <loc>https://www.ufccalendar.tech/releases</loc>
+  </url>
+  <url>
+    <loc>https://www.ufccalendar.tech/about</loc>
+  </url>
+  <url>
+    <loc>https://www.ufccalendar.tech/contact</loc>
+  </url>
+  <url>
+    <loc>https://www.ufccalendar.tech/privacy</loc>
+  </url>
+  <url>
+    <loc>https://www.ufccalendar.tech/blog</loc>
   </url>
 </urlset>
