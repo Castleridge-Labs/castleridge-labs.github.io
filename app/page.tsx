@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { HideResultsDemo } from '@/components/hide-results-demo';
 import { InstallButtons } from '@/components/install-buttons';
+import { LiveExtension } from '@/components/live-extension';
 import { StartTimes } from '@/components/start-times';
 import { siteConfig } from '@/config/site';
 
@@ -93,7 +93,7 @@ export default function Home() {
             </a>
           </p>
         </div>
-        <HideResultsDemo />
+        <LiveExtension />
       </section>
 
       <Stage
