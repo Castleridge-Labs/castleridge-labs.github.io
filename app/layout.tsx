@@ -59,6 +59,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 >
                   Contact
                 </Link>
+                <Link
+                  className="text-xs font-medium text-white/40 hover:text-white transition-colors"
+                  href="/privacy"
+                >
+                  Privacy
+                </Link>
               </nav>
             </div>
           </footer>
