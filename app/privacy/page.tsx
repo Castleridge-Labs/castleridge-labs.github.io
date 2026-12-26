@@ -17,7 +17,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 );
 
 const Sub = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="font-bold text-white">{children}</h3>
+  <h3 className="font-bold text-foreground">{children}</h3>
 );
 
 const List = ({ children }: { children: React.ReactNode }) => (
