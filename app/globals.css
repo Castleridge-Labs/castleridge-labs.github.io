@@ -4,20 +4,17 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 95%;
+    /* Yellow poster stock, black ink. */
+    --background: 50 100% 50%;
+    --foreground: 0 0% 0%;
     --muted: 0 0% 9%;
-    --muted-foreground: 0 0% 65%;
-    --border: 0 0% 17%;
-    --ring: 0 0% 95%;
+    --muted-foreground: 0 0% 25%;
+    --border: 0 0% 0%;
+    --ring: 0 0% 0%;
     /* #ee2020. Only for actions, never decoration. */
     --primary: 0 86% 53%;
     --primary-foreground: 0 0% 100%;
     --radius: 8px;
-  }
-
-  html {
-    color-scheme: dark;
   }
 
   body {
@@ -33,5 +30,16 @@
   h1,
   h2 {
     text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Poster lettering. Like wood type, each line gets the width that fills its row. */
+  .poster {
+    font-family: var(--font-poster), sans-serif;
+    font-weight: 900;
+    line-height: 0.8;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 }

@@ -11,13 +11,13 @@ const EMAIL = 'castleridge.labs@gmail.com';
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="space-y-4">
-    <h2 className="text-xl font-bold text-white">{title}</h2>
+    <h2 className="text-xl font-bold text-foreground">{title}</h2>
     {children}
   </section>
 );
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <strong className="text-white">{children}</strong>
+  <strong className="text-foreground">{children}</strong>
 );
 
 const List = ({ children }: { children: React.ReactNode }) => (
@@ -25,17 +25,19 @@ const List = ({ children }: { children: React.ReactNode }) => (
 );
 
 const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <Link href={href} className="text-white underline hover:text-red-500">
+  <Link href={href} className="text-foreground underline underline-offset-4 hover:decoration-2">
     {children}
   </Link>
 );
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen">
-      <article className="mx-auto max-w-2xl space-y-10 px-4 py-16 lg:py-24 leading-relaxed text-zinc-400">
+    <main className="min-h-screen bg-white">
+      <article className="mx-auto max-w-2xl space-y-10 px-4 py-16 lg:py-24 leading-relaxed text-muted-foreground">
         <header className="space-y-4">
-          <h1 className="text-4xl font-bold tracking-tight text-white">Privacy Policy</h1>
+          <h1 className="font-display text-5xl font-black leading-none text-foreground [font-stretch:75%]">
+            Privacy Policy
+          </h1>
           <p>Last updated: December 26, 2026</p>
           <p>
             UFC Calendar is a browser extension and website made by Castleridge Labs. You don&apos;t

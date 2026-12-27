@@ -1,173 +1,185 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { InstallButtons } from '@/components/install-buttons';
 import { LiveExtension } from '@/components/live-extension';
-import { StartTimes } from '@/components/start-times';
+import { LocalStart } from '@/components/local-start';
 import { siteConfig } from '@/config/site';
 
-interface StageProps {
-  title: string;
-  intro: string;
-  points: [string, string][];
-  image: { src: string; alt: string; width: number; height: number };
-  children?: React.ReactNode;
+interface Bout {
+  corners: [string, string];
+  /** Letter height as a share of the row, and letter width. Picked by eye so the line fills it. */
+  size: number;
+  width: number;
+  detail: React.ReactNode;
 }
 
-const Stage = ({ title, intro, points, image, children }: StageProps) => (
-  <section className="border-t border-border">
-    <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:py-28">
-      <div>
-        <h2 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">{title}</h2>
-        <p className="mt-4 max-w-md text-lg text-muted-foreground">{intro}</p>
-        <dl className="mt-10 max-w-md space-y-6">
-          {points.map(([term, detail]) => (
-            <div key={term}>
-              <dt className="font-bold">{term}</dt>
-              <dd className="mt-1 text-muted-foreground">{detail}</dd>
-            </div>
-          ))}
-        </dl>
-        {children && <div className="mt-10">{children}</div>}
-      </div>
-      <Image
-        {...image}
-        alt={image.alt}
-        sizes="(max-width: 640px) 100vw, 540px"
-        className="mx-auto h-auto w-full rounded-md lg:sticky lg:top-24 lg:self-start"
-        style={{ maxWidth: image.width / 2 }}
-      />
-    </div>
-  </section>
+const mainEvent: Bout = {
+  corners: ['You', 'spoilers'],
+  size: 20.2,
+  width: 50,
+  detail:
+    'Turn on Hide Results and finished fights keep the winner to themselves until you’ve watched. The switch is at the bottom of the extension. Go back a few cards and try it.',
+};
+
+const coMain: Bout = {
+  corners: ['London', '3 AM'],
+  size: 11.6,
+  width: 90,
+  detail: (
+    <>
+      Every card shows up in your time zone, so you can stop converting from Eastern. The UFC 300
+      main card started at 3 in the morning in London.
+      <LocalStart />
+    </>
+  ),
+};
+
+const undercard: Bout[] = [
+  {
+    corners: ['Your nap', 'the main card'],
+    size: 11.9,
+    width: 50,
+    detail:
+      'You get a notification 30 minutes before the card starts, and another when the next fight is close.',
+  },
+  {
+    corners: ['Your pick', 'reality'],
+    size: 11.9,
+    width: 66,
+    detail: 'Call every fight before it starts. Then come back and see how wrong you were.',
+  },
+  {
+    corners: ['Orthodox', 'southpaw'],
+    size: 11.9,
+    width: 58,
+    detail: 'Open a fight for the tale of the tape: age, height, reach, weight and stance.',
+  },
+  {
+    corners: ['Work', 'the prelims'],
+    size: 11.9,
+    width: 65,
+    detail:
+      'Keep the card open in the side panel. Results come in as fights end, and LIVE marks the one that’s on.',
+  },
+  {
+    corners: ['Your favorite', 'anyone'],
+    size: 11.9,
+    width: 55,
+    detail: 'Follow the fighters you never want to miss and keep them in one list.',
+  },
+  {
+    corners: ['Classic', 'snoozer'],
+    size: 11.9,
+    width: 71,
+    detail: 'Rate a fight once it’s over, and see whether other fans agree with you.',
+  },
+];
+
+const BoutLine = ({ corners, size, width, detail, big }: Bout & { big?: boolean }) => (
+  <div className="[container-type:inline-size]">
+    <h2 className="poster" style={{ fontSize: `${size}cqw`, fontStretch: `${width}%` }}>
+      {corners[0]} <span className="normal-case">vs.</span> {corners[1]}
+    </h2>
+    <p className={big ? 'mt-5 max-w-2xl text-lg sm:mt-8 sm:text-xl' : 'mt-4 max-w-md text-lg'}>
+      {detail}
+    </p>
+  </div>
 );
 
-const questions: [string, React.ReactNode][] = [
+const finePrint: [string, React.ReactNode][] = [
+  ['What does it cost?', 'Nothing. There’s no account to make either.'],
   [
-    'Is it free?',
-    'Yes. Everything on this page is free, and you don’t need an account or an email address.',
+    'Does it work on a phone?',
+    'Only on this page. The extension itself needs Chrome or Edge on a computer.',
   ],
-  ['Does it work on my phone?', 'No. It’s an extension for Chrome and Edge on a computer.'],
   [
     'Is the Edge version the same?',
-    'Not yet. Microsoft’s store has an older version, without fighter follows, card reminders or the LIVE marker. To get the current one in Edge, install it from the Chrome Web Store.',
+    'It’s behind for now: no following fighters, no card reminder, no LIVE marker. Edge can also install the Chrome version, which has all of it.',
   ],
   [
-    'Can I keep it open during a card?',
-    'Yes. Open it in the browser’s side panel and it stays next to whatever you’re watching.',
-  ],
-  [
-    'What do you collect?',
+    'What do you know about me?',
     <>
-      A random ID, plus the fights, picks and fighters you save with it. The extension doesn’t read
-      the pages you visit. The{' '}
-      <Link href="/privacy" className="text-foreground underline underline-offset-4">
+      A random ID, plus the fights, picks and fighters you save. The extension doesn’t read the
+      pages you visit. The rest is in the{' '}
+      <Link href="/privacy" className="underline underline-offset-4">
         privacy policy
-      </Link>{' '}
-      has the details.
+      </Link>
+      .
     </>,
   ],
   [
-    'Is this an official UFC product?',
-    'No. It’s made by fans at Castleridge Labs and isn’t affiliated with the UFC.',
+    'Are you the UFC?',
+    'No. We’re fans at Castleridge Labs, and the UFC has nothing to do with it.',
   ],
 ];
 
 export default function Home() {
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:py-20">
-        <div>
-          <h1 className="font-display text-5xl font-extrabold leading-[1.02] sm:text-6xl xl:text-7xl">
-            Every UFC card, one click away
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:pb-28">
+        <div className="[container-type:inline-size]">
+          <h1 className="poster pb-6 pt-4 text-[27cqw] [font-stretch:62%] lg:pb-8 lg:text-[15.3cqw] lg:[font-stretch:50%]">
+            <span className="block lg:inline">Who’s</span>{' '}
+            <span className="block lg:inline">fighting</span>{' '}
+            <span className="block lg:inline">next?</span>
           </h1>
-          <p className="mb-8 mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            UFC Calendar is a free browser extension. See who’s fighting and when it starts where
-            you live, follow results live, or hide them until you’ve watched.
-          </p>
-          <InstallButtons />
-          <p className="mt-8 text-sm">
-            <a
-              href={siteConfig.links.chrome}
-              className="underline decoration-[#4a4a4a] underline-offset-4 transition-colors hover:decoration-foreground"
-            >
-              Rated 5.0 in the Chrome Web Store, from 24 ratings
-            </a>
-          </p>
         </div>
-        <LiveExtension />
+        <div className="grid gap-8 lg:grid-cols-[1fr_600px_1fr] lg:gap-10">
+          <p className="text-xl font-bold leading-snug lg:text-2xl lg:leading-snug">
+            Look it up right here. This is the real extension with the real schedule, so tap a fight
+            or flip to another card.
+          </p>
+          <LiveExtension />
+          <div className="lg:self-end">
+            <p className="mb-6 text-lg">
+              UFC Calendar puts this behind a button in your browser. It’s free, and there’s nothing
+              to sign up for.
+            </p>
+            <InstallButtons />
+            <p className="mt-6">
+              <a
+                href={siteConfig.links.chrome}
+                className="underline underline-offset-4 hover:decoration-2"
+              >
+                5.0 from 24 ratings
+              </a>{' '}
+              in the Chrome Web Store
+            </p>
+          </div>
+        </div>
       </section>
 
-      <Stage
-        title="Before the card"
-        intro="Know when to sit down, and who to watch for."
-        points={[
-          ['Tale of the tape', 'Age, height, reach, weight and stance for both fighters.'],
-          ['Follow fighters', 'Keep a list of the fighters you never want to miss.'],
-          ['Make your picks', 'Choose a winner for each fight before it starts.'],
-          ['A reminder', 'A notification 30 minutes before the card begins.'],
-        ]}
-        image={{
-          src: '/product/fight-before.png',
-          alt: 'Gaethje against Holloway before the fight, with a pick for each fighter, a Follow button, and their age, height, reach, weight and stance side by side.',
-          width: 884,
-          height: 1164,
-        }}
+      <section
+        aria-label="What it does"
+        className="mx-auto max-w-7xl space-y-20 px-4 pb-24 sm:px-6 lg:space-y-28 lg:pb-32"
       >
-        <StartTimes />
-      </Stage>
+        <BoutLine {...mainEvent} big />
+        <BoutLine {...coMain} big />
+        <div className="grid gap-x-16 gap-y-16 md:grid-cols-2 lg:gap-y-20">
+          {undercard.map(bout => (
+            <BoutLine key={bout.corners[0]} {...bout} />
+          ))}
+        </div>
+      </section>
 
-      <Stage
-        title="While it’s on"
-        intro="Check the card without leaving what you’re doing."
-        points={[
-          ['Live results', 'Winners, methods and finish times appear as fights end.'],
-          ['The fight in progress', 'LIVE marks who’s in the octagon right now.'],
-          ['Up next', 'A notification when the next fight is close.'],
-          ['Side panel', 'Keep the card open beside your stream or your work.'],
-        ]}
-        image={{
-          src: '/product/card-live.png',
-          alt: 'The UFC 300 main card partway through. Gaethje against Holloway is marked LIVE, and Tsarukyan’s split decision win over Oliveira is already in.',
-          width: 1200,
-          height: 1200,
-        }}
-      />
-
-      <Stage
-        title="After the final bell"
-        intro="Catch up in a minute, or go in blind."
-        points={[
-          ['Fight stats', 'Knockdowns, significant strikes and takedowns for both fighters.'],
-          ['Rate the fight', 'Give it a thumbs up or down, and see how other fans voted.'],
-          ['No spoilers', 'Turn on Hide Results and nobody has won until you say so.'],
-        ]}
-        image={{
-          src: '/product/fight-after.png',
-          alt: 'Holloway’s knockout of Gaethje at 4:59 of round 5, with knockdowns 1 to 0 and significant strikes 181 to 103.',
-          width: 884,
-          height: 1212,
-        }}
-      />
-
-      <section className="border-t border-border">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-20 lg:py-28">
-          <h2 className="font-display text-4xl font-extrabold leading-tight">Questions</h2>
-          <dl className="space-y-8">
-            {questions.map(([question, answer]) => (
+      <section className="bg-black text-white">
+        <div className="mx-auto max-w-7xl px-4 pb-10 pt-20 sm:px-6">
+          <h2 className="mb-10 text-2xl font-bold">The fine print</h2>
+          <dl className="grid gap-x-16 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            {finePrint.map(([question, answer]) => (
               <div key={question}>
-                <dt className="text-lg font-bold">{question}</dt>
-                <dd className="mt-2 max-w-xl leading-relaxed text-muted-foreground">{answer}</dd>
+                <dt className="font-bold">{question}</dt>
+                <dd className="mt-2 leading-relaxed text-[#ccc]">{answer}</dd>
               </div>
             ))}
+            <div>
+              <a
+                href={siteConfig.links.chrome}
+                className="inline-flex h-14 items-center rounded-md bg-primary px-7 text-lg font-bold text-primary-foreground transition-colors hover:bg-[#d20a0a]"
+              >
+                Add to Chrome
+              </a>
+            </div>
           </dl>
-        </div>
-      </section>
-
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-          <h2 className="mb-8 font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-            Be ready for the next card
-          </h2>
-          <InstallButtons />
         </div>
       </section>
     </main>
